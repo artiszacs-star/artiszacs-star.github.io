@@ -10,6 +10,14 @@
 .doors a{text-decoration:none;background:#121816f0;border-radius:20px;padding:26px 28px 28px;display:grid;gap:6px;align-content:start;box-shadow:inset 0 0 0 1px #ffffff1f;transition:transform .25s,box-shadow .25s}
 .doors a:hover{transform:translateY(-5px);box-shadow:inset 0 0 0 2px var(--c),0 18px 50px -20px var(--c)}.doors h2{color:var(--c);font-size:clamp(20px,2vw,28px)}.doors span{color:#dcdad2}
 @media(max-width:760px){.hero{display:flex;flex-direction:column-reverse}.hero>img{aspect-ratio:5/4}.hero .hd{position:static;text-align:left;justify-items:start;padding:28px 16px 20px}.hot{display:none}.doors{grid-template-columns:1fr;gap:12px;margin-top:-56px}.doors a{padding:20px 22px}}
+/* komentāri un ieteikumi */
+.fb{padding-block:clamp(28px,4vw,56px) clamp(44px,6vw,84px)}.fh{margin-bottom:26px}.fh p{color:var(--soft);margin-top:8px}.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.fc{background:var(--glass);border-radius:20px;padding:26px 28px 28px;display:grid;gap:18px}.fc[data-k=c] h3{color:#ff8f73}.fc[data-k=s] h3{color:#5fe3d3}.fc form{display:grid;gap:10px}
+.fc textarea,.fc input{width:100%;background:#0b0f0e;color:var(--ivory);border:1px solid #ffffff38;border-radius:12px;padding:12px 14px;font:400 17px/1.45 Figtree,sans-serif}.fc textarea{resize:vertical;min-height:92px}.fc ::placeholder{color:#a9aea6;opacity:1}
+.fr{display:flex;gap:10px}.fr input{flex:1}.fr .btn{white-space:nowrap}.fc .btn:disabled{opacity:.6;cursor:default}.fc .hp{position:absolute;left:-9999px;width:1px;height:1px}.fm{min-height:1.5em;color:#8fe3a4;font-size:16px}.fm.bad{color:#ffb199}
+.fc ul{list-style:none;margin:0;padding:0}.fc li{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:14px 0;border-top:1px solid #ffffff1f}.fc .fe{color:var(--soft)}.fw{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.fw time{color:var(--soft);font-size:15px}.fb1 p{overflow-wrap:anywhere}
+.fl{display:flex;align-items:center;gap:8px;min-width:64px;min-height:44px;justify-content:center;border:0;border-radius:99px;background:#ffffff14;color:var(--ivory);font:600 16px Figtree,sans-serif;cursor:pointer;flex:none}.fl svg{fill:none;stroke:#5fe3d3;stroke-width:2}.fl:hover{background:#ffffff24}.fl[aria-pressed=true]{cursor:default}.fl[aria-pressed=true] svg{fill:#5fe3d3}.fmore{justify-self:start}.fnote{color:var(--soft);font-size:15px;margin-top:18px}
+@media(max-width:860px){.fg{grid-template-columns:1fr}}@media(max-width:480px){.fc{padding:22px 18px}.fr{flex-direction:column}.fr .btn{justify-content:center}}
 </style></head><body data-room="">
 <header></header>
 <main>
@@ -21,6 +29,7 @@
 <a href="games.html" style="--c:#ffb98a"><h2 data-t="games">Games</h2><span data-t="dg">Action and battles</span></a>
 <a href="knowledge.html" style="--c:#5fe3d3"><h2 data-t="knowledge">Knowledge Games</h2><span data-t="dk">Quizzes for school age and up</span></a>
 </section>
+<section class="wrap fb" id="fb"></section>
 </main>
 <footer></footer>
-<script src="games.js"></script></body></html>
+<script src="games.js"></script><script src="feedback.js"></script></body></html>
