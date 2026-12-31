@@ -1,7 +1,7 @@
-@font-face{font-family:Sora;src:url(fonts/sora-latin-ext-wght-normal.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
-@font-face{font-family:Sora;src:url(fonts/sora-latin-wght-normal.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:Figtree;src:url(fonts/figtree-latin-ext-wght-normal.woff2);font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
-@font-face{font-family:Figtree;src:url(fonts/figtree-latin-wght-normal.woff2);font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Sora;src:url(sora-latin-ext-wght-normal.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Sora;src:url(sora-latin-wght-normal.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Figtree;src:url(figtree-latin-ext-wght-normal.woff2);font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Figtree;src:url(figtree-latin-wght-normal.woff2);font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 :root{--green:#0b0f0e;--deep:#050706;--ivory:#f8efe4;--soft:#b9bdb6;--copper:#ff7d5e;--glass:#141a18}
 [data-room=games]{--copper:#ffb27d}[data-room=knowledge]{--copper:#5fe3d3}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
