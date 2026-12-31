@@ -19,13 +19,13 @@ pc:'Blackjack i automaty z darmowymi wirtualnymi kredytami.',pg:'Gry akcji prost
 };
 {
 const room=document.body.dataset.room||'';
-document.querySelector('header').innerHTML='<div class="wrap"><a class="logo" href="index.html"><img src="img/emblem.webp" alt="" width="58" height="58">Turret Lounge</a><nav aria-label="Menu">'+['casino','games','knowledge'].map(r=>`<a href="${r}.html" data-t="${r}"${r===room?' aria-current="page"':''}></a>`).join('')+'</nav><div class="lang" role="group" aria-label="Language">'+['en','lv','pl'].map(l=>`<button data-l="${l}">${l.toUpperCase()}</button>`).join('')+'</div></div>';
-document.querySelector('footer').innerHTML='<div class="wrap"><img src="img/logo.webp" alt="Turret Lounge" loading="lazy"><span>© 2026 Turret Lounge</span><span data-t="foot"></span></div>';
+document.querySelector('header').innerHTML='<div class="wrap"><a class="logo" href="index.html"><img src="emblem.webp" alt="" width="58" height="58">Turret Lounge</a><nav aria-label="Menu">'+['casino','games','knowledge'].map(r=>`<a href="${r}.html" data-t="${r}"${r===room?' aria-current="page"':''}></a>`).join('')+'</nav><div class="lang" role="group" aria-label="Language">'+['en','lv','pl'].map(l=>`<button data-l="${l}">${l.toUpperCase()}</button>`).join('')+'</div></div>';
+document.querySelector('footer').innerHTML='<div class="wrap"><img src="logo.webp" alt="Turret Lounge" loading="lazy"><span>© 2026 Turret Lounge</span><span data-t="foot"></span></div>';
 const box=document.getElementById('list');
 const set=l=>{
   document.documentElement.lang=l;const tx=v=>typeof v==='string'?v:v[l];
   if(box){const L=GAMES.filter(g=>g.room===room);box.className='grid'+(L.length===1?' one':'');
-    box.innerHTML=L.map(g=>`<a class="card" href="${g.url}"><div class="im"><img src="img/${g.img}.webp" alt=""></div><div class="tx"><h3>${tx(g.name)}</h3><span>${tx(g.d)}</span><b>${T[l].play}</b></div></a>${g.shots?`<div class="shots"><h2>${T[l].shots}</h2><div>${g.shots.map(s=>`<img src="img/${s}.webp" alt="" width="960" height="600" loading="lazy">`).join('')}</div></div>`:''}`).join('')}
+    box.innerHTML=L.map(g=>`<a class="card" href="${g.url}"><div class="im"><img src="${g.img}.webp" alt=""></div><div class="tx"><h3>${tx(g.name)}</h3><span>${tx(g.d)}</span><b>${T[l].play}</b></div></a>${g.shots?`<div class="shots"><h2>${T[l].shots}</h2><div>${g.shots.map(s=>`<img src="${s}.webp" alt="" width="960" height="600" loading="lazy">`).join('')}</div></div>`:''}`).join('')}
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=T[l][e.dataset.t];
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
 };
