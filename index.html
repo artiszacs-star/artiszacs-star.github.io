@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Turret Lounge</title>
+<meta name="claude:search" content="Home page of Turret Lounge, a site of free browser games in three rooms: Casino, Games and Knowledge Games. Visitors pick a room from the menu or from a large picture of a night-time lounge with three lit rooms. Dark, with coral and turquoise light, in English, Latvian and Polish.">
+<meta name="description" content="Home page of Turret Lounge, a site of free browser games in three rooms: Casino, Games and Knowledge Games.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"><style>
+.hero{position:relative;max-width:1900px;margin:auto}.hero>img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hero .hd{position:absolute;inset:4.5% 0 auto;text-align:center;padding-inline:16px;display:grid;gap:8px;justify-items:center}.hero h1{font-size:clamp(28px,3.7vw,60px)}.hero p{color:#dcdad2;font-size:clamp(16px,1.35vw,21px)}
+.hot{position:absolute;border-radius:50% 50% 4px 4px/42% 42% 1% 1%;transition:box-shadow .3s,background .3s}.hot:hover,.hot:focus-visible{background:#ffffff14;box-shadow:0 0 60px 6px var(--c)}
+.doors{position:relative;margin-top:max(-9vw,-150px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:clamp(40px,5vw,72px)}
+.doors a{text-decoration:none;background:#121816f0;border-radius:20px;padding:26px 28px 28px;display:grid;gap:6px;align-content:start;box-shadow:inset 0 0 0 1px #ffffff1f;transition:transform .25s,box-shadow .25s}
+.doors a:hover{transform:translateY(-5px);box-shadow:inset 0 0 0 2px var(--c),0 18px 50px -20px var(--c)}.doors h2{color:var(--c);font-size:clamp(20px,2vw,28px)}.doors span{color:#dcdad2}
+@media(max-width:760px){.hero{display:flex;flex-direction:column-reverse}.hero>img{aspect-ratio:5/4}.hero .hd{position:static;text-align:left;justify-items:start;padding:28px 16px 20px}.hot{display:none}.doors{grid-template-columns:1fr;gap:12px;margin-top:-56px}.doors a{padding:20px 22px}}
+</style></head><body data-room="">
+<header></header>
+<main>
+<section class="hero"><img src="img/lounge.webp" alt="A green velvet armchair facing three lit rooms: a card table, a cinema screen and a library with a glowing globe" width="2048" height="1152">
+<div class="hd"><h1 data-t="h1">Where would you like to sit?</h1><p data-t="sub">Three rooms of free browser games. No sign-up and nothing to install.</p></div>
+<a class="hot" href="casino.html" aria-hidden="true" tabindex="-1" style="--c:#ff7d5e;left:8%;top:22%;width:24%;height:38%"></a><a class="hot" href="games.html" aria-hidden="true" tabindex="-1" style="--c:#ffb27d;left:33%;top:22%;width:34%;height:37%"></a><a class="hot" href="knowledge.html" aria-hidden="true" tabindex="-1" style="--c:#5fe3d3;left:68.500%;top:22%;width:23%;height:38%"></a></section>
+<section class="wrap doors">
+<a href="casino.html" style="--c:#ff8f73"><h2 data-t="casino">Casino</h2><span data-t="dc">Blackjack and slots, for adults</span></a>
+<a href="games.html" style="--c:#ffb98a"><h2 data-t="games">Games</h2><span data-t="dg">Action and battles</span></a>
+<a href="knowledge.html" style="--c:#5fe3d3"><h2 data-t="knowledge">Knowledge Games</h2><span data-t="dk">Quizzes for school age and up</span></a>
+</section>
+</main>
+<footer></footer>
+<script src="games.js"></script></body></html>
