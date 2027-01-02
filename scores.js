@@ -4,6 +4,7 @@ window.TL=window.TL||(()=>{
 const API='https://script.google.com/macros/s/AKfycbwrq7z9NFgybcX0ine9O6Pa4TxeF8EzMfEmVHGNe8Pd_RdIvLcIyncQDwBFzJf5G1ilgw/exec';
 const m=(en,lv,pl)=>({en,lv,pl}),LV=[m('Easy','Viegls','Łatwy'),m('Medium','Vidējs','Średni'),m('Hard','Grūts','Trudny')],big=m('Biggest win, in bets','Lielākais laimests likmēs','Największa wygrana w stawkach');
 const BOARDS=[
+{g:'chess',room:'games',url:'/sahs/',how:m('Tournament points for opponents you beat, or puzzles solved in 3 minutes','Turnīra punkti par uzvarētiem pretiniekiem vai 3 minūtēs atrisināti uzdevumi','Punkty turniejowe za pokonanych przeciwników albo zadania rozwiązane w 3 minuty'),v:[['chess-cup',m('Tournament','Turnīrs','Turniej')],['chess-rush',m('Against the clock','Pret laiku','Na czas')]]},
 {g:'blocks',room:'games',url:'/dzintara-kluci/',how:m('Most points in one game','Visvairāk punktu vienā spēlē','Najwięcej punktów w jednej grze'),v:[['blocks',m('Classic','Klasika','Klasyczna')],['blocks-day',m('Today\'s challenge','Dienas uzdevums šodien','Wyzwanie na dziś')]]},
 {g:'darts',room:'games',url:'/sautrinas/',low:1,how:m('Fewest darts to finish','Vismazāk šautriņu līdz finišam','Najmniej rzutek do końca'),v:[['darts-301','301'],['darts-501','501'],['darts-clock',m('Around the clock','Apkārt pulkstenim','Dookoła zegara')]]},
 {g:'novuss',room:'games',url:'/novuss/',low:1,how:m('Fewest shots to finish the 15-round cup','Vismazāk sitienu, lai pabeigtu 15 raundu turnīru','Najmniej uderzeń, by ukończyć turniej 15 rund'),v:[['novuss-cup','']]},
