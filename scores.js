@@ -4,6 +4,7 @@ window.TL=window.TL||(()=>{
 const API='https://script.google.com/macros/s/AKfycbwrq7z9NFgybcX0ine9O6Pa4TxeF8EzMfEmVHGNe8Pd_RdIvLcIyncQDwBFzJf5G1ilgw/exec';
 const m=(en,lv,pl)=>({en,lv,pl}),LV=[m('Easy','Viegls','Łatwy'),m('Medium','Vidējs','Średni'),m('Hard','Grūts','Trudny')],big=m('Biggest win, in bets','Lielākais laimests likmēs','Największa wygrana w stawkach');
 const BOARDS=[
+{g:'blocks',room:'games',url:'/dzintara-kluci/',how:m('Most points in one game','Visvairāk punktu vienā spēlē','Najwięcej punktów w jednej grze'),v:[['blocks',m('Classic','Klasika','Klasyczna')],['blocks-day',m('Today\'s challenge','Dienas uzdevums šodien','Wyzwanie na dziś')]]},
 {g:'darts',room:'games',url:'/sautrinas/',low:1,how:m('Fewest darts to finish','Vismazāk šautriņu līdz finišam','Najmniej rzutek do końca'),v:[['darts-301','301'],['darts-501','501'],['darts-clock',m('Around the clock','Apkārt pulkstenim','Dookoła zegara')]]},
 {g:'novuss',room:'games',url:'/novuss/',low:1,how:m('Fewest shots to finish the 15-round cup','Vismazāk sitienu, lai pabeigtu 15 raundu turnīru','Najmniej uderzeń, by ukończyć turniej 15 rund'),v:[['novuss-cup','']]},
 {g:'tank',room:'games',url:'tanku-arena/',how:m('Most points in one battle','Visvairāk punktu vienā kaujā','Najwięcej punktów w jednej bitwie'),v:[['tank','']]},
@@ -21,7 +22,9 @@ pl:{ask:'Dodaj swój wynik do rankingu',name:'Imię lub nick',save:'Zapisz',no:'
 const lang=()=>T[document.documentElement.lang]?document.documentElement.lang:'en',t=(k,...a)=>T[lang()][k].replace(/\{(\d)\}/g,(x,i)=>a[i]),err=e=>T[lang()].err[e]||T[lang()].err.x;
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},obj=k=>{try{return JSON.parse(get(k))||{}}catch(e){return{}}};
 let me=get('tl-id');if(!me){me=Math.random().toString(36).slice(2,12)+Date.now().toString(36);put('tl-id',me)}
-const find=b=>BOARDS.find(g=>g.v.some(v=>v[0]===b)),nick=()=>get('tl-nick')||'',better=(b,v,w)=>w==null||(find(b).low?v<w:v>w);
+/* dienas saraksts (…-day) katru dienu UTC pusnaktī sākas no jauna, tāpēc pārlūkā to glabā ar datumu */
+const utc=()=>new Date().toISOString().slice(0,10).replace(/-/g,''),key=b=>/-day$/.test(b)?b+'@'+utc():b,bare=b=>b.replace(/@.*/,'');
+const find=b=>BOARDS.find(g=>g.v.some(v=>v[0]===bare(b))),nick=()=>get('tl-nick')||'',better=(b,v,w)=>w==null||(find(b).low?v<w:v>w);
 const fmt=(b,v)=>new Intl.NumberFormat(lang(),{maximumFractionDigits:1}).format(v)+(find(b).x?'×':'');
 const post=o=>fetch(API,{method:'POST',body:JSON.stringify({...o,u:me})}).then(r=>r.json());
 /* ---------- kartīte spēles augšā ---------- */
@@ -50,14 +53,14 @@ async function name(x){try{const j=await post({a:'name',n:x});if(!j.ok)return j.
 let busy=false,tries=0,last=0;
 async function flush(loud){if(busy)return;const P=obj('tl-pend'),b=Object.keys(P).find(k=>find(k));if(!b)return;
   if(!nick()){if(loud&&!gone)ask(b,P[b]);return}
-  busy=true;const v=P[b];let j=null;try{j=await post({a:'score',n:nick(),b,v})}catch(e){}busy=false;last=Date.now();
+  busy=true;const v=P[b];let j=null;try{j=await post({a:'score',n:nick(),b:bare(b),d:b.split('@')[1],v})}catch(e){}busy=false;last=Date.now();
   if(j&&(j.ok||j.e==='bad')){const Q=obj('tl-pend');if(Q[b]===v)delete Q[b];put('tl-pend',JSON.stringify(Q));tries=0;
     if(j.ok){const B=obj('tl-best');B[b]=j.v;put('tl-best',JSON.stringify(B));if(loud)toast(j.r===1?t('first',nick()):t('rank',nick(),j.r),b)}
     return flush(loud)}
   if(j&&['taken','words','link','short'].includes(j.e)){if(!gone)ask(b,v,j.e);return}
   if(tries++<4)setTimeout(()=>flush(loud),4000*tries)}
 let later=0;
-function score(b,v){const g=find(b);if(!g||!(v>0))return;const P=obj('tl-pend'),B=obj('tl-best');
+function score(b,v){b=key(b);const g=find(b);if(!g||!(v>0))return;const P=obj('tl-pend'),B=obj('tl-best');
   if(!better(b,v,B[b])){if(g.room!=='casino'&&!P[b]&&nick())toast(t('best',fmt(b,B[b])),b);return}
   if(better(b,v,P[b])){P[b]=v;put('tl-pend',JSON.stringify(P))}
   tries=0;clearTimeout(later);const w=g.room==='casino'?Math.max(1500,last+20000-Date.now()):600;later=setTimeout(()=>flush(true),w)}
